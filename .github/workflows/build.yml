@@ -79,9 +79,11 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Configure native core (${{ matrix.label }})
-        run: cmake -S . -B build/${{ matrix.arch }} -A ${{ matrix.cmake_arch }} -DMULTRIX_BUILD_SHARED=ON -DMULTRIX_ENABLE_FFMPEG=OFF -DMULTRIX_ENABLE_ARCHIVE=OFF
+        run: cmake -S . -B build/${{ matrix.arch }} -A ${{ matrix.cmake_arch }} -DMULTRIX_BUILD_SHARED=ON -DMULTRIX_ENABLE_FFMPEG=OFF -DMULTRIX_ENABLE_ARCHIVE=OFF -DMULTRIX_BUILD_TESTS=ON
       - name: Build native DLL (${{ matrix.label }})
         run: cmake --build build/${{ matrix.arch }} --config Release --parallel
+      - name: Run native smoke tests (${{ matrix.label }})
+        run: ctest --test-dir build/${{ matrix.arch }} -C Release --output-on-failure
       - name: Publish self-contained desktop app (${{ matrix.label }})
         run: dotnet publish desktop-app/Multrix.Desktop/Multrix.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
       - name: Copy matching native DLL beside executable
