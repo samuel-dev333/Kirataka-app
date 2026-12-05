@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace Kirataka.Desktop;
+namespace Multrix.Desktop;
 
 internal static class Program {
   [STAThread]
@@ -12,13 +12,13 @@ internal static class Program {
 }
 internal sealed class MainForm : Form {
   public MainForm() {
-    Text = "Kirataka";
+    Text = "Multrix";
     Width = 1100;
     Height = 720;
     StartPosition = FormStartPosition.CenterScreen;
     Controls.Add(new Label {
       Dock = DockStyle.Fill,
-      Text = "Kirataka — estrutura inicial do estúdio multimídia offline",
+      Text = "Multrix — estrutura inicial do estúdio multimídia offline",
       TextAlign = System.Drawing.ContentAlignment.MiddleCenter
     });
   }
