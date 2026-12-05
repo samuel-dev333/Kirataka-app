@@ -11,6 +11,14 @@
 - Native library: `libkirataka.so` on Android; `kirataka.dll` on Windows
 - Platforms: Android and Windows only; no iOS target.
 
+## Permissões e privacidade
+
+### Android
+O manifesto declara permissões para armazenamento, câmera, microfone, localização aproximada e precisa, leitura de contatos, consulta/alteração do estado do Wi-Fi e dispositivos próximos (Wi-Fi/Bluetooth). Câmera, microfone, localização, contatos, Bluetooth e dispositivos Wi-Fi próximos são permissões sensíveis e o Android solicita consentimento em tempo de execução; o Multrix apresenta um botão para iniciar essa solicitação, em vez de pedir tudo silenciosamente na inicialização. O acesso a Wi-Fi pode continuar sujeito às regras de localização e à versão do Android. Sensores de proximidade e temperatura não têm uma permissão Android dedicada: o aplicativo deve verificar se cada sensor existe no aparelho antes de usá-lo. Declarar permissões não implementa, por si só, captura, gravação, leitura de contatos, varredura de redes ou leitura de sensores.
+
+### Windows (.exe)
+O pacote atual é um aplicativo Win32/.NET para Windows, distribuído como executável desktop não empacotado. Nesse modelo, não existe uma lista equivalente de permissões Android que possa ser ativada no executável. Câmera, microfone e localização dependem das APIs usadas pelo aplicativo e dos controles de privacidade do Windows (Configurações > Privacidade e segurança). Bluetooth depende das APIs Bluetooth do Windows e, para dispositivos protegidos, do pareamento/consentimento do usuário. Wi-Fi usa as APIs de rede do Windows; leitura de contatos e sensores depende de integração explícita com as APIs apropriadas e das restrições do sistema. Proximidade e temperatura exigem sensores compatíveis e suporte de driver. Para declarar capacidades de dispositivo em um pacote MSIX, será necessário criar/configurar o empacotamento MSIX; o projeto atual gera executável self-contained e ainda não tem pacote MSIX. Nenhum desses recursos é considerado implementado apenas por esta documentação.
+
 ## Inspirations
 
 Kirataka is an independent implementation inspired by workflows and feature concepts. It is not affiliated with or endorsed by the referenced products and does not reuse their proprietary source code.
