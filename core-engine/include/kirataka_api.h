@@ -1,5 +1,5 @@
-#ifndef KIRATAKA_API_H
-#define KIRATAKA_API_H
+#ifndef MULTRIX_API_H
+#define MULTRIX_API_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -9,81 +9,81 @@ extern "C" {
 #endif
 
 #if defined(_WIN32) || defined(__CYGWIN__)
-  #if defined(KIRATAKA_BUILDING_LIBRARY)
-    #define KIRATAKA_API __declspec(dllexport)
+  #if defined(MULTRIX_BUILDING_LIBRARY)
+    #define MULTRIX_API __declspec(dllexport)
   #else
-    #define KIRATAKA_API __declspec(dllimport)
+    #define MULTRIX_API __declspec(dllimport)
   #endif
 #else
-  #define KIRATAKA_API __attribute__((visibility("default")))
+  #define MULTRIX_API __attribute__((visibility("default")))
 #endif
 
-#define KIRATAKA_ABI_VERSION_MAJOR 1u
-#define KIRATAKA_ABI_VERSION_MINOR 0u
+#define MULTRIX_ABI_VERSION_MAJOR 1u
+#define MULTRIX_ABI_VERSION_MINOR 0u
 
-typedef int32_t kirataka_status;
+typedef int32_t multrix_status;
 enum {
-  KIRATAKA_OK = 0,
-  KIRATAKA_ERROR_INVALID_ARGUMENT = -1,
-  KIRATAKA_ERROR_UNSUPPORTED = -2,
-  KIRATAKA_ERROR_IO = -3,
-  KIRATAKA_ERROR_OUT_OF_MEMORY = -4,
-  KIRATAKA_ERROR_CANCELLED = -5,
-  KIRATAKA_ERROR_CODEC = -6,
-  KIRATAKA_ERROR_ARCHIVE = -7,
-  KIRATAKA_ERROR_INTERNAL = -127
+  MULTRIX_OK = 0,
+  MULTRIX_ERROR_INVALID_ARGUMENT = -1,
+  MULTRIX_ERROR_UNSUPPORTED = -2,
+  MULTRIX_ERROR_IO = -3,
+  MULTRIX_ERROR_OUT_OF_MEMORY = -4,
+  MULTRIX_ERROR_CANCELLED = -5,
+  MULTRIX_ERROR_CODEC = -6,
+  MULTRIX_ERROR_ARCHIVE = -7,
+  MULTRIX_ERROR_INTERNAL = -127
 };
 
-typedef struct kirataka_version { uint32_t major, minor, patch; } kirataka_version;
-typedef struct kirataka_rational { int32_t numerator, denominator; } kirataka_rational;
+typedef struct multrix_version { uint32_t major, minor, patch; } multrix_version;
+typedef struct multrix_rational { int32_t numerator, denominator; } multrix_rational;
 
-typedef enum kirataka_channel_layout {
-  KIRATAKA_CHANNEL_MONO = 1,
-  KIRATAKA_CHANNEL_STEREO = 2,
-  KIRATAKA_CHANNEL_2_1 = 3,
-  KIRATAKA_CHANNEL_4_0 = 4,
-  KIRATAKA_CHANNEL_5_1 = 6,
-  KIRATAKA_CHANNEL_7_1 = 8
-} kirataka_channel_layout;
+typedef enum multrix_channel_layout {
+  MULTRIX_CHANNEL_MONO = 1,
+  MULTRIX_CHANNEL_STEREO = 2,
+  MULTRIX_CHANNEL_2_1 = 3,
+  MULTRIX_CHANNEL_4_0 = 4,
+  MULTRIX_CHANNEL_5_1 = 6,
+  MULTRIX_CHANNEL_7_1 = 8
+} multrix_channel_layout;
 
-typedef struct kirataka_audio_options {
+typedef struct multrix_audio_options {
   uint32_t struct_size;
   uint32_t codec_id;
   uint32_t bitrate_bits_per_second;
   uint32_t sample_rate_hz;
-  kirataka_channel_layout channels;
+  multrix_channel_layout channels;
   float playback_speed;
   float gain;
   uint32_t flags;
-} kirataka_audio_options;
+} multrix_audio_options;
 
-typedef enum kirataka_blend_mode {
-  KIRATAKA_BLEND_NORMAL = 0,
-  KIRATAKA_BLEND_MULTIPLY = 1,
-  KIRATAKA_BLEND_SCREEN = 2,
-  KIRATAKA_BLEND_OVERLAY = 3
-} kirataka_blend_mode;
+typedef enum multrix_blend_mode {
+  MULTRIX_BLEND_NORMAL = 0,
+  MULTRIX_BLEND_MULTIPLY = 1,
+  MULTRIX_BLEND_SCREEN = 2,
+  MULTRIX_BLEND_OVERLAY = 3
+} multrix_blend_mode;
 
-typedef struct kirataka_layer {
+typedef struct multrix_layer {
   uint32_t struct_size;
   uint64_t layer_id;
   float opacity;
-  kirataka_blend_mode blend_mode;
+  multrix_blend_mode blend_mode;
   uint32_t visible;
-} kirataka_layer;
+} multrix_layer;
 
-typedef enum kirataka_archive_format {
-  KIRATAKA_ARCHIVE_AUTO = 0,
-  KIRATAKA_ARCHIVE_TAR,
-  KIRATAKA_ARCHIVE_TAR_GZ,
-  KIRATAKA_ARCHIVE_GZ,
-  KIRATAKA_ARCHIVE_ZIP,
-  KIRATAKA_ARCHIVE_7Z,
-  KIRATAKA_ARCHIVE_RAR,
-  KIRATAKA_ARCHIVE_XZ
-} kirataka_archive_format;
+typedef enum multrix_archive_format {
+  MULTRIX_ARCHIVE_AUTO = 0,
+  MULTRIX_ARCHIVE_TAR,
+  MULTRIX_ARCHIVE_TAR_GZ,
+  MULTRIX_ARCHIVE_GZ,
+  MULTRIX_ARCHIVE_ZIP,
+  MULTRIX_ARCHIVE_7Z,
+  MULTRIX_ARCHIVE_RAR,
+  MULTRIX_ARCHIVE_XZ
+} multrix_archive_format;
 
-typedef struct kirataka_archive_limits {
+typedef struct multrix_archive_limits {
   uint32_t struct_size;
   uint64_t max_total_uncompressed_bytes;
   uint64_t max_entry_count;
@@ -91,7 +91,7 @@ typedef struct kirataka_archive_limits {
   uint32_t reject_absolute_paths;
   uint32_t reject_parent_traversal;
   uint32_t reject_symlinks;
-} kirataka_archive_limits;
+} multrix_archive_limits;
 
 /*
  * fd is borrowed: caller retains ownership and must keep it open for the call.
@@ -100,39 +100,39 @@ typedef struct kirataka_archive_limits {
  * content:// URI to a filesystem path. Some container formats require seek.
  * mmap ranges must be bounds checked and aligned to the runtime page size.
  */
-KIRATAKA_API kirataka_version kirataka_get_version(void);
-KIRATAKA_API uint32_t kirataka_get_abi_version(void);
-KIRATAKA_API const char* kirataka_status_message(kirataka_status status);
+MULTRIX_API multrix_version multrix_get_version(void);
+MULTRIX_API uint32_t multrix_get_abi_version(void);
+MULTRIX_API const char* multrix_status_message(multrix_status status);
 
-KIRATAKA_API kirataka_status kirataka_media_probe(
+MULTRIX_API multrix_status multrix_media_probe(
   int input_fd, char* output_json_utf8, size_t output_capacity, size_t* output_required);
-KIRATAKA_API kirataka_status kirataka_media_convert(
-  int input_fd, int output_fd, const kirataka_audio_options* options,
+MULTRIX_API multrix_status multrix_media_convert(
+  int input_fd, int output_fd, const multrix_audio_options* options,
   int64_t trim_start_us, int64_t trim_end_us);
-KIRATAKA_API kirataka_status kirataka_media_extract_audio(
-  int input_video_fd, int output_audio_fd, const kirataka_audio_options* options);
-KIRATAKA_API kirataka_status kirataka_media_cancel(uint64_t job_id);
+MULTRIX_API multrix_status multrix_media_extract_audio(
+  int input_video_fd, int output_audio_fd, const multrix_audio_options* options);
+MULTRIX_API multrix_status multrix_media_cancel(uint64_t job_id);
 
-typedef uint64_t kirataka_document_handle;
-KIRATAKA_API kirataka_status kirataka_image_document_create(
-  uint32_t width, uint32_t height, kirataka_document_handle* output_document);
-KIRATAKA_API kirataka_status kirataka_image_document_destroy(kirataka_document_handle document);
-KIRATAKA_API kirataka_status kirataka_image_layer_add(
-  kirataka_document_handle document, const kirataka_layer* layer, uint64_t* output_layer_id);
-KIRATAKA_API kirataka_status kirataka_image_layer_set_opacity(
-  kirataka_document_handle document, uint64_t layer_id, float opacity);
-KIRATAKA_API kirataka_status kirataka_image_export(
-  kirataka_document_handle document, int output_fd, uint32_t format_id, uint32_t quality);
+typedef uint64_t multrix_document_handle;
+MULTRIX_API multrix_status multrix_image_document_create(
+  uint32_t width, uint32_t height, multrix_document_handle* output_document);
+MULTRIX_API multrix_status multrix_image_document_destroy(multrix_document_handle document);
+MULTRIX_API multrix_status multrix_image_layer_add(
+  multrix_document_handle document, const multrix_layer* layer, uint64_t* output_layer_id);
+MULTRIX_API multrix_status multrix_image_layer_set_opacity(
+  multrix_document_handle document, uint64_t layer_id, float opacity);
+MULTRIX_API multrix_status multrix_image_export(
+  multrix_document_handle document, int output_fd, uint32_t format_id, uint32_t quality);
 
-KIRATAKA_API kirataka_status kirataka_archive_extract(
-  int archive_fd, int destination_directory_fd, kirataka_archive_format format,
-  const kirataka_archive_limits* limits);
+MULTRIX_API multrix_status multrix_archive_extract(
+  int archive_fd, int destination_directory_fd, multrix_archive_format format,
+  const multrix_archive_limits* limits);
 /* RAR archive creation is deliberately not advertised as supported. */
-KIRATAKA_API kirataka_status kirataka_archive_create(
+MULTRIX_API multrix_status multrix_archive_create(
   int output_archive_fd, const int* input_fds, size_t input_count,
-  kirataka_archive_format format);
+  multrix_archive_format format);
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-#endif /* KIRATAKA_API_H */
+#endif /* MULTRIX_API_H */
