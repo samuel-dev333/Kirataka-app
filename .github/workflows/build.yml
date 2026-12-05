@@ -1,4 +1,4 @@
-name: Kirataka CI
+name: Multrix CI
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: kirataka-${{ github.workflow }}-${{ github.ref }}
+  group: multrix-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -45,11 +45,11 @@ jobs:
         run: |
           gradle --no-daemon --stacktrace assembleRelease
           mkdir -p ../artifacts/android
-          find app/build/outputs/apk -name '*.apk' -exec cp {} ../artifacts/android/Kirataka-Android7-Universal.apk \;
+          find app/build/outputs/apk -name '*.apk' -exec cp {} ../artifacts/android/Multrix-Android7-Universal.apk \;
       - uses: actions/upload-artifact@v7
         with:
-          name: Kirataka-Android7-Universal
-          path: artifacts/android/Kirataka-Android7-Universal.apk
+          name: Multrix-Android7-Universal
+          path: artifacts/android/Multrix-Android7-Universal.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -79,20 +79,20 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Configure native core (${{ matrix.label }})
-        run: cmake -S . -B build/${{ matrix.arch }} -A ${{ matrix.cmake_arch }} -DKIRATAKA_BUILD_SHARED=ON -DKIRATAKA_ENABLE_FFMPEG=OFF -DKIRATAKA_ENABLE_ARCHIVE=OFF
+        run: cmake -S . -B build/${{ matrix.arch }} -A ${{ matrix.cmake_arch }} -DMULTRIX_BUILD_SHARED=ON -DMULTRIX_ENABLE_FFMPEG=OFF -DMULTRIX_ENABLE_ARCHIVE=OFF
       - name: Build native DLL (${{ matrix.label }})
         run: cmake --build build/${{ matrix.arch }} --config Release --parallel
       - name: Publish self-contained desktop app (${{ matrix.label }})
-        run: dotnet publish desktop-app/Kirataka.Desktop/Kirataka.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
+        run: dotnet publish desktop-app/Multrix.Desktop/Multrix.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
       - name: Copy matching native DLL beside executable
         shell: pwsh
         run: |
-          $native = Get-ChildItem -Path "build/${{ matrix.arch }}" -Filter kirataka.dll -Recurse | Select-Object -First 1
-          if (-not $native) { throw "kirataka.dll was not produced for ${{ matrix.label }}" }
-          Copy-Item $native.FullName "artifacts/windows/${{ matrix.label }}/kirataka.dll" -Force
+          $native = Get-ChildItem -Path "build/${{ matrix.arch }}" -Filter multrix.dll -Recurse | Select-Object -First 1
+          if (-not $native) { throw "multrix.dll was not produced for ${{ matrix.label }}" }
+          Copy-Item $native.FullName "artifacts/windows/${{ matrix.label }}/multrix.dll" -Force
       - uses: actions/upload-artifact@v7
         with:
-          name: Kirataka-Windows-${{ matrix.label }}
+          name: Multrix-Windows-${{ matrix.label }}
           path: artifacts/windows/${{ matrix.label }}/
           if-no-files-found: error
           retention-days: 14
