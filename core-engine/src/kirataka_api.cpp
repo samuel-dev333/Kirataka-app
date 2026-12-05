@@ -1,7 +1,7 @@
 #include "multrix_api.h"
 
 extern "C" {
-multrix_version multrix_get_version(void) { return {0u, 1u, 0u}; }
+multrix_version multrix_get_version(void) { return {1u, 2u, 1u}; }
 uint32_t multrix_get_abi_version(void) {
   return (MULTRIX_ABI_VERSION_MAJOR << 16u) | MULTRIX_ABI_VERSION_MINOR;
 }
