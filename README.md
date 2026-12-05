@@ -1,14 +1,14 @@
-# Kirataka
+# Multrix
 
-**Kirataka** is an open-source, offline-first multimedia workspace for **Android and Windows**. It unifies audio/video processing, layered image editing, and archive management around a native engine.
+**Multrix** is an open-source, offline-first multimedia workspace for **Android and Windows**. It unifies audio/video processing, layered image editing, and archive management around a native engine.
 
 > **Status:** initial scaffold. The C ABI and build layout are established, but codec conversion, image editing, archive operations, GPU acceleration, and AI selection are not implemented yet. This repository is not a production-ready editor/converter.
 
 ## Identity
-- Repository: [samuel-dev333/Kirataka-app](https://github.com/samuel-dev333/Kirataka-app)
-- App: **Kirataka**
-- Android application ID: `com.samuelDev.Kirataka`
-- Native library: `libkirataka.so` on Android; `kirataka.dll` on Windows
+- Repository: [samuel-dev333/Multrix](https://github.com/samuel-dev333/Multrix)
+- App: **Multrix**
+- Android application ID: `com.samuelDev.Multrix`
+- Native library: `libmultrix.so` on Android; `multrix.dll` on Windows
 - Platforms: Android and Windows only; no iOS target.
 
 ## Permissões e privacidade
@@ -21,12 +21,12 @@ O pacote atual é um aplicativo Win32/.NET para Windows, distribuído como execu
 
 ## Inspirations
 
-Kirataka is an independent implementation inspired by workflows and feature concepts. It is not affiliated with or endorsed by the referenced products and does not reuse their proprietary source code.
+Multrix is an independent implementation inspired by workflows and feature concepts. It is not affiliated with or endorsed by the referenced products and does not reuse their proprietary source code.
 
 1. **Audio Converter (MP3 AAC OPUS), Bdroid Team** — Google Play:
    https://play.google.com/store/apps/details?id=com.bdroid.audiomediaconverter
 
-   Reference workflows: offline batch conversion, audio extraction from video, precise trimming, bitrate/sample-rate/channel controls, speed and volume adjustment, and metadata/cover editing. Kirataka plans to support formats available in its configured codec backends.
+   Reference workflows: offline batch conversion, audio extraction from video, precise trimming, bitrate/sample-rate/channel controls, speed and volume adjustment, and metadata/cover editing. Multrix plans to support formats available in its configured codec backends.
 
 2. **Photopea / layered image editor** — product website:
    https://www.photopea.com/
@@ -61,7 +61,7 @@ CMakeLists.txt
 
 ## Architecture and engineering constraints
 
-- **Native engine:** C17 and C++23, compiled as a real shared native library: libkirataka.so on Android and kirataka.dll on Windows. The public C ABI is the boundary for JNI and P/Invoke. C++ classes, STL types, and exceptions stay behind that ABI.
+- **Native engine:** C17 and C++23, compiled as a real shared native library: libmultrix.so on Android and multrix.dll on Windows. The public C ABI is the boundary for JNI and P/Invoke. C++ classes, STL types, and exceptions stay behind that ABI.
 - **C#:** Windows desktop application and managed orchestration through P/Invoke. NativeAOT may be evaluated for suitable Windows components; C# is not automatically converted into an Android .so.
 - **Kotlin and Java:** Android application/UI and Android platform integration. They call the native C ABI through JNI; they are not part of the native engine.
 - **Python:** optional developer automation, asset preparation, and offline maintenance scripts. Python is not required by the Android/Windows runtime.
@@ -89,16 +89,16 @@ CMakeLists.txt
 - Microsoft lists Windows 10 support for .NET 10 as limited to specified Enterprise/LTSC releases. Windows 10 Home/Pro editions outside Microsoft's supported lifecycle are not guaranteed to receive .NET 10 platform support. See the [official .NET Windows installation requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
 
 ### Windows compatibility policy
-Kirataka will follow a rolling minimum-Windows-version policy, moving the minimum supported version forward only after the next major Windows release is officially released and compatibility has been reviewed:
+Multrix will follow a rolling minimum-Windows-version policy, moving the minimum supported version forward only after the next major Windows release is officially released and compatibility has been reviewed:
 
-| Windows release event | Kirataka minimum Windows version |
+| Windows release event | Multrix minimum Windows version |
 |---|---|
 | Current policy baseline | Windows 10 |
 | Windows 12 is officially released | Windows 11 |
 | Windows 13 is officially released | Windows 12 |
 | Windows 14 is officially released | Windows 13 |
 
-The same rule continues for later major releases: when Windows N is officially released, Kirataka's planned minimum becomes Windows N−1. These are future policy decisions, not claims that Windows 12 or Windows 13 have been released. Each change must be made deliberately in the project configuration, CI, documentation, and compatibility tests; this README policy alone does not change the current build target.
+The same rule continues for later major releases: when Windows N is officially released, Multrix's planned minimum becomes Windows N−1. These are future policy decisions, not claims that Windows 12 or Windows 13 have been released. Each change must be made deliberately in the project configuration, CI, documentation, and compatibility tests; this README policy alone does not change the current build target.
 
 ## Android ABIs and 16 KB pages
 
