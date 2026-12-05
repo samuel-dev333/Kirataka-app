@@ -59,9 +59,22 @@ CMakeLists.txt
 - OpenCL is optional and must never be required for startup.
 - FFmpeg, libarchive, and LZMA SDK are integration points only; no prebuilt third-party binaries are bundled in this scaffold. Pin official source releases, checksums, licenses, and platform build settings before enabling them.
 
+## Minimum operating systems and architectures
+
+### Android
+- Minimum OS: **Android 7.0 (API 24)**.
+- One universal APK is configured to include four ABIs: `armeabi-v7a` (ARM 32-bit), `arm64-v8a` (ARM 64-bit), `x86` (x86 32-bit), and `x86_64` (x86 64-bit).
+- The APK can only run on devices whose Android version and CPU ABI are supported; hardware capabilities and available memory still affect individual features.
+
+### Windows
+- Minimum target: **Windows 10 version 1809 (build 17763) or later**.
+- CI publishes separate self-contained packages for **x86 (32-bit), x64 (64-bit), and ARM64 (64-bit)**. The native DLL is compiled for the same architecture as its desktop executable.
+- Windows ARM32 is not included: .NET 10's supported Windows desktop architectures are x86, x64, and ARM64, not ARM32. A 32-bit Windows build is provided as x86.
+- Microsoft currently lists Windows 10 support for .NET 10 as limited to specified Enterprise/LTSC releases. Windows 10 Home/Pro editions outside Microsoft's supported lifecycle are not guaranteed to receive .NET 10 platform support. See the [official .NET Windows installation requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
+
 ## Android ABIs and 16 KB pages
 
-Target ABIs: `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`. Android native targets receive 16 KB ELF max/common page-size linker options. NDK r28+ enables 16 KB alignment by default, but every prebuilt native dependency must also be checked. ELF alignment alone is not runtime validation; test on a 16 KB-page Android environment.
+Android native targets receive 16 KB ELF max/common page-size linker options. NDK r28+ enables 16 KB alignment by default, but every prebuilt native dependency must also be checked. ELF alignment alone is not runtime validation; test on a 16 KB-page Android environment.
 
 ## Build toolchain
 
@@ -75,7 +88,7 @@ Target ABIs: `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`. Android native tar
 
 ## CI
 
-The workflow uses `actions/checkout@v7`, `actions/setup-java@v6`, and `actions/upload-artifact@v7`, with `ubuntu-26.04` and `windows-2025` runners. Android builds package all four ABIs into the APK. Windows publishes a self-contained x64 desktop app and places the native DLL beside it.
+The workflow builds one Android universal APK (Android 7.0+, four ABIs) and three separate self-contained Windows packages (x86, x64, ARM64). Windows builds are matrix jobs so a failure in one architecture does not cancel the others.
 
 ## Security requirements
 
