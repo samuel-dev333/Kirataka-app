@@ -83,7 +83,7 @@ jobs:
       - name: Build native DLL (${{ matrix.label }})
         run: cmake --build build/${{ matrix.arch }} --config Release --parallel
       - name: Publish self-contained desktop app (${{ matrix.label }})
-        run: dotnet publish desktop-app/Multrix.Desktop/Multrix.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
+        run: dotnet publish desktop-app/Kirataka.Desktop/Kirataka.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
       - name: Copy matching native DLL beside executable
         shell: pwsh
         run: |
