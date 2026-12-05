@@ -5,9 +5,9 @@
 > **Status:** initial scaffold. The C ABI and build layout are established, but codec conversion, image editing, archive operations, GPU acceleration, and AI selection are not implemented yet. This repository is not a production-ready editor/converter.
 
 ## Identity
-- Repository: [samuel-dev333/Kirataka-Studio](https://github.com/samuel-dev333/Kirataka-Studio)
+- Repository: [samuel-dev333/Kirataka-app](https://github.com/samuel-dev333/Kirataka-Studio)
 - App: **Kirataka**
-- Android application ID: `com.kirataka.studio`
+- Android application ID: `com.samuelDev.Kirataka`
 - Native library: `libkirataka.so` on Android; `kirataka.dll` on Windows
 - Platforms: Android and Windows only; no iOS target.
 
