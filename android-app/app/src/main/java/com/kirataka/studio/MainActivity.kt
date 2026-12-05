@@ -1,4 +1,4 @@
-package com.samuelDev.Kirataka
+package com.samuelDev.Multrix
 
 import android.Manifest
 import android.content.Intent
@@ -31,7 +31,7 @@ import java.io.File
 
 class MainActivity : ComponentActivity() {
   companion object {
-    init { System.loadLibrary("kirataka") }
+    init { System.loadLibrary("multrix") }
     private val folderNames = listOf("Multrix Vídeo", "Multrix Fotos", "Multrix Áudio")
     private const val PREFS = "multrix_storage"
     private const val PREF_SETUP_ASKED = "setup_asked"
