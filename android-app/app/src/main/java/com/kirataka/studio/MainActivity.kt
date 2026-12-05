@@ -1,4 +1,4 @@
-package com.kirataka.studio
+package com.samuelDev.Kirataka
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
