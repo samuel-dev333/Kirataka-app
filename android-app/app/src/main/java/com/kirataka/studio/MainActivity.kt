@@ -41,11 +41,35 @@ class MainActivity : ComponentActivity() {
 
   private val status = mutableStateOf("Escolha onde deseja armazenar seus arquivos.")
   private val destination = mutableStateOf("internal")
+  private val permissionStatus = mutableStateOf("Permissões adicionais ainda não foram solicitadas.")
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
     destination.value = prefs.getString(PREF_DESTINATION, "internal") ?: "internal"
+
+    val featurePermissions = buildList {
+      add(Manifest.permission.CAMERA)
+      add(Manifest.permission.RECORD_AUDIO)
+      add(Manifest.permission.ACCESS_COARSE_LOCATION)
+      add(Manifest.permission.ACCESS_FINE_LOCATION)
+      add(Manifest.permission.READ_CONTACTS)
+      if (Build.VERSION.SDK_INT >= 31) {
+        add(Manifest.permission.BLUETOOTH_SCAN)
+        add(Manifest.permission.BLUETOOTH_CONNECT)
+      }
+      if (Build.VERSION.SDK_INT >= 33) {
+        add(Manifest.permission.NEARBY_WIFI_DEVICES)
+      }
+    }.toTypedArray()
+
+    val featurePermissionLauncher = registerForActivityResult(
+      ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+      val granted = results.count { it.value }
+      val total = results.size
+      permissionStatus.value = "$" + "{granted} de $" + "{total} permissões concedidas. As demais podem ser autorizadas nas configurações do Android."
+    }
 
     val sdTreePicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
       if (uri != null) {
@@ -95,6 +119,7 @@ class MainActivity : ComponentActivity() {
     setContent {
       val currentStatus = status.value
       val currentDestination = destination.value
+      val currentPermissionStatus = permissionStatus.value
       MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
           Column(Modifier.fillMaxSize().padding(24.dp),
@@ -113,6 +138,10 @@ class MainActivity : ComponentActivity() {
             }, modifier = Modifier.padding(top = 8.dp)) {
               Text("Usar cartão SD")
             }
+            Button(onClick = { featurePermissionLauncher.launch(featurePermissions) }, modifier = Modifier.padding(top = 16.dp)) {
+              Text("Solicitar permissões de recursos")
+            }
+            Text(currentPermissionStatus, modifier = Modifier.padding(top = 8.dp))
             Text(currentStatus, modifier = Modifier.padding(top = 16.dp))
             Text("Pastas: Multrix Vídeo • Multrix Fotos • Multrix Áudio",
               modifier = Modifier.padding(top = 12.dp))
