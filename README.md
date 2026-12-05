@@ -5,7 +5,7 @@
 > **Status:** initial scaffold. The C ABI and build layout are established, but codec conversion, image editing, archive operations, GPU acceleration, and AI selection are not implemented yet. This repository is not a production-ready editor/converter.
 
 ## Identity
-- Repository: [samuel-dev333/Kirataka-app](https://github.com/samuel-dev333/Kirataka-Studio)
+- Repository: [samuel-dev333/Kirataka-app](https://github.com/samuel-dev333/Kirataka-app)
 - App: **Kirataka**
 - Android application ID: `com.samuelDev.Kirataka`
 - Native library: `libkirataka.so` on Android; `kirataka.dll` on Windows
@@ -40,11 +40,12 @@ Create/extract TAR, TAR.GZ, TGZ, GZ, ZIP, 7Z, RAR, and XZ where the backend supp
 
 ```
 .github/workflows/build.yml
-core-engine/include/kirataka_api.h
-core-engine/src/kirataka_api.cpp
-core-engine/third_party/
-android-app/app/src/main/
-desktop-app/Kirataka.Desktop/
+core-engine/                 # C17 + C++23 native engine
+android-app/                 # Kotlin + Java Android application
+desktop-app/                 # C# Windows application
+tools/python/                # Python developer automation
+tools/javascript/             # JavaScript developer tooling
+native/                       # generated native outputs (not source-controlled)
 docs/
 tests/
 CMakeLists.txt
@@ -52,7 +53,13 @@ CMakeLists.txt
 
 ## Architecture and engineering constraints
 
-- C17 modules and C++23 implementation, with a stable public C ABI for JNI and P/Invoke. C++ classes, STL types, and exceptions stay behind the ABI.
+- **Native engine:** C17 and C++23, compiled as a real shared native library: libkirataka.so on Android and kirataka.dll on Windows. The public C ABI is the boundary for JNI and P/Invoke. C++ classes, STL types, and exceptions stay behind that ABI.
+- **C#:** Windows desktop application and managed orchestration through P/Invoke. NativeAOT may be evaluated for suitable Windows components; C# is not automatically converted into an Android .so.
+- **Kotlin and Java:** Android application/UI and Android platform integration. They call the native C ABI through JNI; they are not part of the native engine.
+- **Python:** optional developer automation, asset preparation, and offline maintenance scripts. Python is not required by the Android/Windows runtime.
+- **JavaScript:** optional tooling and future auxiliary interfaces. JavaScript is not in the native engine or critical media-processing path.
+- **CPU/GPU:** C/C++ own performance-critical CPU work and GPU backend integration. Use capability detection and supported operating-system graphics APIs (Android Vulkan/OpenGL ES; Windows Direct3D/Vulkan/OpenGL). No application can bypass the OS, GPU driver, or hardware permissions; CPU fallback is mandatory.
+- **Pure native boundary:** C and C++ compile to native machine code. The .so is an ELF shared object; Windows uses PE/COFF DLLs. C# remains a separate application layer unless a specific NativeAOT target is built.
 - Android file access uses descriptors obtained through the Storage Access Framework. The native API borrows caller descriptors and never closes them. Backends that take ownership must receive a duplicated descriptor. Some media containers require seekable descriptors.
 - OpenGL ES 3.x and desktop OpenGL are capability-detected; ES 3.2 / GL 4.6 are not universal device guarantees. CPU fallback is required.
 - ARM NEON and x86 SSE/AVX2 paths must be guarded; AVX2 cannot be assumed on all x86-64 CPUs.
@@ -68,7 +75,8 @@ CMakeLists.txt
 
 ### Windows
 - Current minimum target: **Windows 10 version 1809 (build 17763) or later**.
-- CI is configured to publish separate self-contained packages for **x86 (32-bit), x64 (64-bit), and ARM64 (64-bit)**. The native DLL is compiled for the same architecture as its desktop executable.
+- CI is configured to publish separate self-contained packages for **x86 (32-bit), x86_64 (64-bit), and ARM64 (64-bit)**. The native DLL is compiled for the same architecture as its desktop executable.
+- For Windows tooling, Visual Studio CMake calls the 64-bit target x64 and .NET uses RID win-x64; both correspond to the project's documented x86_64 architecture.
 - Windows ARM32 is not included: .NET 10's supported Windows desktop architectures are x86, x64, and ARM64, not ARM32. A 32-bit Windows build is provided as x86.
 - Microsoft lists Windows 10 support for .NET 10 as limited to specified Enterprise/LTSC releases. Windows 10 Home/Pro editions outside Microsoft's supported lifecycle are not guaranteed to receive .NET 10 platform support. See the [official .NET Windows installation requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
 
@@ -100,7 +108,7 @@ Android native targets receive 16 KB ELF max/common page-size linker options. ND
 
 ## CI
 
-The workflow is configured to build one Android universal APK (Android 7.0+, four ABIs) and three separate self-contained Windows packages (x86, x64, ARM64). Windows builds are matrix jobs so a failure in one architecture does not cancel the others.
+The workflow is configured to build one Android universal APK (Android 7.0+, four ABIs) and three separate self-contained Windows packages (x86, x86_64, ARM64). The Windows x86_64 artifact uses the toolchain's x64 / win-x64 identifiers. Windows builds are matrix jobs so a failure in one architecture does not cancel the others.
 
 ## Security requirements
 
