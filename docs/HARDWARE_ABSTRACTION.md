@@ -1,8 +1,8 @@
-# Kirataka Hardware Abstraction Layer (HAL)
+# Multrix Hardware Abstraction Layer (HAL)
 
 ## Purpose and contract
 
-The HAL separates Kirataka's portable C ABI from operating-system APIs, device drivers, and optional vendor SDKs. The native engine is C17/C++23. Kotlin/Java call it through JNI on Android; the Windows C# client calls it through P/Invoke. Python and JavaScript remain optional development tools and are not runtime prerequisites.
+The HAL separates Multrix's portable C ABI from operating-system APIs, device drivers, and optional vendor SDKs. The native engine is C17/C++23. Kotlin/Java call it through JNI on Android; the Windows C# client calls it through P/Invoke. Python and JavaScript remain optional development tools and are not runtime prerequisites.
 
 A shared library (.so on Android, .dll on Windows) is native machine code, but it does not bypass operating-system permissions, driver restrictions, sandboxing, or vendor support. "Direct hardware access" means using documented OS/driver interfaces, not unrestricted access to hardware.
 
@@ -10,7 +10,7 @@ A shared library (.so on Android, .dll on Windows) is native machine code, but i
 
 - CPU architecture identification and runtime detection of SSE-family, AVX, AVX2, AVX-512F, and NEON where the platform exposes reliable detection.
 - AVX-family flags are reported only when CPU support and required OS-managed register state are both available.
-- C ABI query: `kirataka_hardware_query`, declared in `core-engine/include/kirataka_hardware.h`.
+- C ABI query: `multrix_hardware_query`, declared in `core-engine/include/multrix_hardware.h`.
 - Build-time reporting for optional OpenCL linkage and Android OpenGL ES library linkage.
 
 The query reports CPU instruction features usable by the process. It does not benchmark the CPU, reveal a full processor model, or prove that a GPU device/context supports a particular graphics feature. A graphics API being linked is not equivalent to runtime device/driver support.
@@ -61,9 +61,9 @@ The query reports CPU instruction features usable by the process. It does not be
 ## Build switches
 
 Optional dependencies remain disabled unless explicitly enabled:
-- `KIRATAKA_ENABLE_FFMPEG`
-- `KIRATAKA_ENABLE_ARCHIVE`
-- `KIRATAKA_ENABLE_OPENCL`
+- `MULTRIX_ENABLE_FFMPEG`
+- `MULTRIX_ENABLE_ARCHIVE`
+- `MULTRIX_ENABLE_OPENCL`
 
 A successful build with a backend disabled does not imply that backend is available at runtime. Record dependency versions, licenses, and checksums before enabling third-party SDKs.
 
