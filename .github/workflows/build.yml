@@ -16,80 +16,83 @@ concurrency:
 
 jobs:
   build-android:
-    name: Android APK (4 ABIs)
+    name: Android APK (Android 7.0+, 4 ABIs)
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-
       - name: Set up Java 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4.0.4
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.14.3'
-
       - name: Install Android packages
         run: |
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.31.6"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
-
       - name: Verify toolchain
         run: |
           java --version
           gradle --version
           cmake --version
-
-      - name: Build APK
+      - name: Build universal APK
         working-directory: android-app
         run: |
           gradle --no-daemon --stacktrace assembleRelease
           mkdir -p ../artifacts/android
-          find app/build/outputs/apk -name '*.apk' -exec cp {} ../artifacts/android/Kirataka.apk \;
-
+          find app/build/outputs/apk -name '*.apk' -exec cp {} ../artifacts/android/Kirataka-Android7-Universal.apk \;
       - uses: actions/upload-artifact@v7
         with:
-          name: Kirataka-Android
-          path: artifacts/android/Kirataka.apk
+          name: Kirataka-Android7-Universal
+          path: artifacts/android/Kirataka-Android7-Universal.apk
           if-no-files-found: error
           retention-days: 14
 
   build-windows:
-    name: Windows DLL and desktop app
+    name: Windows 10+ desktop (${{ matrix.label }})
     runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: x64
+            arch: x64
+            cmake_arch: x64
+            rid: win-x64
+          - label: x86
+            arch: x86
+            cmake_arch: Win32
+            rid: win-x86
+          - label: ARM64
+            arch: ARM64
+            cmake_arch: ARM64
+            rid: win-arm64
     steps:
       - uses: actions/checkout@v7
-
       - name: Set up .NET 10 LTS
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
-
-      - name: Configure native core
-        run: cmake -S . -B build -A x64 -DKIRATAKA_BUILD_SHARED=ON -DKIRATAKA_ENABLE_FFMPEG=OFF -DKIRATAKA_ENABLE_ARCHIVE=OFF
-
-      - name: Build native DLL
-        run: cmake --build build --config Release --parallel
-
-      - name: Publish self-contained desktop app
-        run: dotnet publish desktop-app/Kirataka.Desktop/Kirataka.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/windows
-
-      - name: Copy native DLL beside executable
+      - name: Configure native core (${{ matrix.label }})
+        run: cmake -S . -B build/${{ matrix.arch }} -A ${{ matrix.cmake_arch }} -DKIRATAKA_BUILD_SHARED=ON -DKIRATAKA_ENABLE_FFMPEG=OFF -DKIRATAKA_ENABLE_ARCHIVE=OFF
+      - name: Build native DLL (${{ matrix.label }})
+        run: cmake --build build/${{ matrix.arch }} --config Release --parallel
+      - name: Publish self-contained desktop app (${{ matrix.label }})
+        run: dotnet publish desktop-app/Kirataka.Desktop/Kirataka.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
+      - name: Copy matching native DLL beside executable
         shell: pwsh
         run: |
-          $native = Get-ChildItem -Path build -Filter kirataka.dll -Recurse | Select-Object -First 1
-          if (-not $native) { throw "kirataka.dll was not produced" }
-          Copy-Item $native.FullName artifacts/windows/kirataka.dll -Force
-
+          $native = Get-ChildItem -Path "build/${{ matrix.arch }}" -Filter kirataka.dll -Recurse | Select-Object -First 1
+          if (-not $native) { throw "kirataka.dll was not produced for ${{ matrix.label }}" }
+          Copy-Item $native.FullName "artifacts/windows/${{ matrix.label }}/kirataka.dll" -Force
       - uses: actions/upload-artifact@v7
         with:
-          name: Kirataka-Windows-x64
-          path: artifacts/windows/
+          name: Kirataka-Windows-${{ matrix.label }}
+          path: artifacts/windows/${{ matrix.label }}/
           if-no-files-found: error
           retention-days: 14
