@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
     ) { results ->
       val granted = results.count { it.value }
       val total = results.size
-      permissionStatus.value = "$" + "{granted} de $" + "{total} permissões concedidas. As demais podem ser autorizadas nas configurações do Android."
+      permissionStatus.value = "\${granted} de \${total} permissões concedidas. As demais podem ser autorizadas nas configurações do Android."
     }
 
     val sdTreePicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
