@@ -32,8 +32,8 @@ Python and JavaScript are not embedded in the native engine and are not required
 
 ## Native binaries and architecture naming
 
-- Android: CMake builds libkirataka.so separately for armeabi-v7a, arm64-v8a, x86, and x86_64.
-- Windows: CMake builds kirataka.dll for x86, x86_64 (Visual Studio generator name x64), and ARM64. The .NET RID for x86_64 is win-x64.
+- Android: CMake builds libmultrix.so separately for armeabi-v7a, arm64-v8a, x86, and x86_64.
+- Windows: CMake builds multrix.dll for x86, x86_64 (Visual Studio generator name x64), and ARM64. The .NET RID for x86_64 is win-x64.
 - C and C++ are compiled to native machine code. C# is the Windows application layer and calls the native DLL through P/Invoke; it does not become an Android .so merely by being included in the project.
 - CPU optimizations (NEON, SSE, AVX2) must be selected only after runtime capability checks. GPU work must use documented driver APIs and capability detection; never assume every device supports the same Vulkan, OpenGL ES, or Direct3D feature level.
 - CPU fallback remains available whenever a GPU backend or feature is unavailable.
@@ -41,4 +41,4 @@ Python and JavaScript are not embedded in the native engine and are not required
 
 ## Hardware Abstraction Layer
 
-The HAL contract and API inventory are documented in [HARDWARE_ABSTRACTION.md](HARDWARE_ABSTRACTION.md). Native CPU feature detection is exposed through `kirataka_hardware_query` in `kirataka_hardware.h`. The query distinguishes usable CPU instruction features from optional libraries linked at build time; it does not claim GPU driver/device support. GPU, media, AI, thermal and vendor telemetry integrations remain staged optional backends until implemented and tested.
+The HAL contract and API inventory are documented in [HARDWARE_ABSTRACTION.md](HARDWARE_ABSTRACTION.md). Native CPU feature detection is exposed through `multrix_hardware_query` in `multrix_hardware.h`. The query distinguishes usable CPU instruction features from optional libraries linked at build time; it does not claim GPU driver/device support. GPU, media, AI, thermal and vendor telemetry integrations remain staged optional backends until implemented and tested.
