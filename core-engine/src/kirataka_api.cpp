@@ -1,32 +1,32 @@
-#include "kirataka_api.h"
+#include "multrix_api.h"
 
 extern "C" {
-kirataka_version kirataka_get_version(void) { return {0u, 1u, 0u}; }
-uint32_t kirataka_get_abi_version(void) {
-  return (KIRATAKA_ABI_VERSION_MAJOR << 16u) | KIRATAKA_ABI_VERSION_MINOR;
+multrix_version multrix_get_version(void) { return {0u, 1u, 0u}; }
+uint32_t multrix_get_abi_version(void) {
+  return (MULTRIX_ABI_VERSION_MAJOR << 16u) | MULTRIX_ABI_VERSION_MINOR;
 }
-const char* kirataka_status_message(kirataka_status s) {
+const char* multrix_status_message(multrix_status s) {
   switch (s) {
-    case KIRATAKA_OK: return "Success";
-    case KIRATAKA_ERROR_INVALID_ARGUMENT: return "Invalid argument";
-    case KIRATAKA_ERROR_UNSUPPORTED: return "Not implemented or unsupported backend";
-    case KIRATAKA_ERROR_IO: return "I/O error";
-    case KIRATAKA_ERROR_OUT_OF_MEMORY: return "Out of memory";
-    case KIRATAKA_ERROR_CANCELLED: return "Cancelled";
-    case KIRATAKA_ERROR_CODEC: return "Codec error";
-    case KIRATAKA_ERROR_ARCHIVE: return "Archive error";
+    case MULTRIX_OK: return "Success";
+    case MULTRIX_ERROR_INVALID_ARGUMENT: return "Invalid argument";
+    case MULTRIX_ERROR_UNSUPPORTED: return "Not implemented or unsupported backend";
+    case MULTRIX_ERROR_IO: return "I/O error";
+    case MULTRIX_ERROR_OUT_OF_MEMORY: return "Out of memory";
+    case MULTRIX_ERROR_CANCELLED: return "Cancelled";
+    case MULTRIX_ERROR_CODEC: return "Codec error";
+    case MULTRIX_ERROR_ARCHIVE: return "Archive error";
     default: return "Internal error";
   }
 }
-kirataka_status kirataka_media_probe(int, char*, size_t, size_t*) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_media_convert(int, int, const kirataka_audio_options*, int64_t, int64_t) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_media_extract_audio(int, int, const kirataka_audio_options*) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_media_cancel(uint64_t) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_image_document_create(uint32_t, uint32_t, kirataka_document_handle*) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_image_document_destroy(kirataka_document_handle) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_image_layer_add(kirataka_document_handle, const kirataka_layer*, uint64_t*) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_image_layer_set_opacity(kirataka_document_handle, uint64_t, float) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_image_export(kirataka_document_handle, int, uint32_t, uint32_t) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_archive_extract(int, int, kirataka_archive_format, const kirataka_archive_limits*) { return KIRATAKA_ERROR_UNSUPPORTED; }
-kirataka_status kirataka_archive_create(int, const int*, size_t, kirataka_archive_format) { return KIRATAKA_ERROR_UNSUPPORTED; }
+multrix_status multrix_media_probe(int, char*, size_t, size_t*) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_media_convert(int, int, const multrix_audio_options*, int64_t, int64_t) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_media_extract_audio(int, int, const multrix_audio_options*) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_media_cancel(uint64_t) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_image_document_create(uint32_t, uint32_t, multrix_document_handle*) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_image_document_destroy(multrix_document_handle) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_image_layer_add(multrix_document_handle, const multrix_layer*, uint64_t*) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_image_layer_set_opacity(multrix_document_handle, uint64_t, float) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_image_export(multrix_document_handle, int, uint32_t, uint32_t) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_archive_extract(int, int, multrix_archive_format, const multrix_archive_limits*) { return MULTRIX_ERROR_UNSUPPORTED; }
+multrix_status multrix_archive_create(int, const int*, size_t, multrix_archive_format) { return MULTRIX_ERROR_UNSUPPORTED; }
 }
