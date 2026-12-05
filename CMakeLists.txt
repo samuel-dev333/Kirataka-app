@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(MultrixNative VERSION 0.1.0 LANGUAGES C CXX)
+project(MultrixNative VERSION 1.2.1 LANGUAGES C CXX)
 
 option(MULTRIX_BUILD_SHARED "Build shared native library" ON)
 option(MULTRIX_ENABLE_FFMPEG "Link an externally built FFmpeg" OFF)
