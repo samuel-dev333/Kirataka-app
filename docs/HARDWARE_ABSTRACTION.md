@@ -20,7 +20,7 @@ The query reports CPU instruction features usable by the process. It does not be
 | Domain | Platform/API | Intended use | Status |
 |---|---|---|---|
 | CPU SIMD | x86 SSE/SSE2/SSE3/SSSE3/SSE4.1/SSE4.2, AVX/AVX2/AVX-512F | Vectorized CPU processing | Runtime feature detection implemented; optimized kernels not yet integrated |
-| CPU SIMD | ARM NEON | Vectorized ARM processing | Runtime/baseline detection implemented; optimized kernels not yet integrated |
+| CPU SIMD | ARM NEON | Vectorized ARM processing | Runtime/baseline detection implemented; optimized kernels not yet integrated. SVE/SVE2 are separate optional extensions and are not implied by NEON |
 | CPU intrinsics | C# `System.Runtime.Intrinsics` | Windows managed-side SIMD | Planned; guard every path with `IsSupported` |
 | CPU scheduling/memory | Win32, `VirtualAlloc`, affinity, high-resolution timers | Windows memory and scheduling | Planned; use OS APIs with error checks |
 | CPU scheduling/memory | POSIX, `mmap`, affinity, `clock_gettime` | Android/Linux memory and scheduling | Planned; respect sandbox and page alignment |
@@ -66,3 +66,8 @@ Optional dependencies remain disabled unless explicitly enabled:
 - `KIRATAKA_ENABLE_OPENCL`
 
 A successful build with a backend disabled does not imply that backend is available at runtime. Record dependency versions, licenses, and checksums before enabling third-party SDKs.
+
+
+## Android-specific hardware catalog
+
+The detailed Android API inventory, including sensors, GNSS, GPU, media, shared buffers, AI, connectivity, display, thermal, storage, secure hardware and JNI boundaries, is maintained in [ANDROID_HARDWARE_APIS.md](ANDROID_HARDWARE_APIS.md). Each entry distinguishes implementation status from API availability and device support.
