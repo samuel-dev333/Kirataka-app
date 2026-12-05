@@ -1,6 +1,6 @@
 set(MULTRIX_SOURCES
-  src/kirataka_api.cpp
-  src/kirataka_hardware.cpp
+  src/multrix_api.cpp
+  src/multrix_hardware.cpp
 )
 if(MULTRIX_BUILD_SHARED)
   add_library(multrix SHARED ${MULTRIX_SOURCES})
