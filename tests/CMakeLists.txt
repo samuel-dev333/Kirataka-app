@@ -1,1 +1,4 @@
-# Native unit tests will be registered here as engine modules are implemented.
+add_executable(multrix_native_smoke native_smoke.cpp)
+target_link_libraries(multrix_native_smoke PRIVATE multrix)
+target_compile_features(multrix_native_smoke PRIVATE cxx_std_23)
+add_test(NAME multrix_native_smoke COMMAND multrix_native_smoke)
