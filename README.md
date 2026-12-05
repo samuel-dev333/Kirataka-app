@@ -67,10 +67,22 @@ CMakeLists.txt
 - The APK can only run on devices whose Android version and CPU ABI are supported; hardware capabilities and available memory still affect individual features.
 
 ### Windows
-- Minimum target: **Windows 10 version 1809 (build 17763) or later**.
-- CI publishes separate self-contained packages for **x86 (32-bit), x64 (64-bit), and ARM64 (64-bit)**. The native DLL is compiled for the same architecture as its desktop executable.
+- Current minimum target: **Windows 10 version 1809 (build 17763) or later**.
+- CI is configured to publish separate self-contained packages for **x86 (32-bit), x64 (64-bit), and ARM64 (64-bit)**. The native DLL is compiled for the same architecture as its desktop executable.
 - Windows ARM32 is not included: .NET 10's supported Windows desktop architectures are x86, x64, and ARM64, not ARM32. A 32-bit Windows build is provided as x86.
-- Microsoft currently lists Windows 10 support for .NET 10 as limited to specified Enterprise/LTSC releases. Windows 10 Home/Pro editions outside Microsoft's supported lifecycle are not guaranteed to receive .NET 10 platform support. See the [official .NET Windows installation requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
+- Microsoft lists Windows 10 support for .NET 10 as limited to specified Enterprise/LTSC releases. Windows 10 Home/Pro editions outside Microsoft's supported lifecycle are not guaranteed to receive .NET 10 platform support. See the [official .NET Windows installation requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
+
+### Windows compatibility policy
+Kirataka will follow a rolling minimum-Windows-version policy, moving the minimum supported version forward only after the next major Windows release is officially released and compatibility has been reviewed:
+
+| Windows release event | Kirataka minimum Windows version |
+|---|---|
+| Current policy baseline | Windows 10 |
+| Windows 12 is officially released | Windows 11 |
+| Windows 13 is officially released | Windows 12 |
+| Windows 14 is officially released | Windows 13 |
+
+The same rule continues for later major releases: when Windows N is officially released, Kirataka's planned minimum becomes Windows N−1. These are future policy decisions, not claims that Windows 12 or Windows 13 have been released. Each change must be made deliberately in the project configuration, CI, documentation, and compatibility tests; this README policy alone does not change the current build target.
 
 ## Android ABIs and 16 KB pages
 
@@ -88,7 +100,7 @@ Android native targets receive 16 KB ELF max/common page-size linker options. ND
 
 ## CI
 
-The workflow builds one Android universal APK (Android 7.0+, four ABIs) and three separate self-contained Windows packages (x86, x64, ARM64). Windows builds are matrix jobs so a failure in one architecture does not cancel the others.
+The workflow is configured to build one Android universal APK (Android 7.0+, four ABIs) and three separate self-contained Windows packages (x86, x64, ARM64). Windows builds are matrix jobs so a failure in one architecture does not cancel the others.
 
 ## Security requirements
 
