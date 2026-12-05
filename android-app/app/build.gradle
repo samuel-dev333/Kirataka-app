@@ -4,10 +4,10 @@ plugins {
   id 'org.jetbrains.kotlin.plugin.compose'
 }
 android {
-  namespace 'com.kirataka.studio'
+  namespace 'com.samuelDev.Kirataka'
   compileSdk 35
   defaultConfig {
-    applicationId 'com.kirataka.studio'
+    applicationId 'com.samuelDev.Kirataka'
     minSdk 24
     targetSdk 35
     versionCode 1
