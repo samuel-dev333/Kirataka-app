@@ -2,7 +2,7 @@
 
 **Multrix** is an open-source, offline-first multimedia workspace for **Android and Windows**. It unifies audio/video processing, layered image editing, and archive management around a native engine.
 
-> **Status:** initial scaffold. The C ABI and build layout are established, but codec conversion, image editing, archive operations, GPU acceleration, and AI selection are not implemented yet. This repository is not a production-ready editor/converter.
+> **Version:** 1.2.1. **Status:** early development scaffold. The C ABI and build layout are established, but codec conversion, image editing, archive operations, GPU acceleration, and AI selection are not implemented yet. This repository is not a production-ready editor/converter.
 
 ## Identity
 - Repository: [samuel-dev333/Multrix](https://github.com/samuel-dev333/Multrix)
@@ -14,7 +14,7 @@
 ## Permissões e privacidade
 
 ### Android
-O manifesto declara permissões para armazenamento, câmera, microfone, localização aproximada e precisa, leitura de contatos, consulta/alteração do estado do Wi-Fi e dispositivos próximos (Wi-Fi/Bluetooth). Câmera, microfone, localização, contatos, Bluetooth e dispositivos Wi-Fi próximos são permissões sensíveis e o Android solicita consentimento em tempo de execução; o Multrix apresenta um botão para iniciar essa solicitação, em vez de pedir tudo silenciosamente na inicialização. O acesso a Wi-Fi pode continuar sujeito às regras de localização e à versão do Android. Sensores de proximidade e temperatura não têm uma permissão Android dedicada: o aplicativo deve verificar se cada sensor existe no aparelho antes de usá-lo. Declarar permissões não implementa, por si só, captura, gravação, leitura de contatos, varredura de redes ou leitura de sensores.
+O manifesto declara permissões opcionais para câmera, microfone, localização aproximada e precisa, leitura de contatos, consulta/alteração do estado do Wi-Fi e dispositivos próximos (Wi-Fi/Bluetooth). O armazenamento privado do aplicativo não exige permissão ampla; pastas compartilhadas ou no cartão SD são escolhidas pelo usuário via SAF. Câmera, microfone, localização, contatos, Bluetooth e dispositivos Wi-Fi próximos são permissões sensíveis e o Android solicita consentimento em tempo de execução; o Multrix apresenta um botão para iniciar essa solicitação, em vez de pedir tudo silenciosamente na inicialização. O acesso a Wi-Fi pode continuar sujeito às regras de localização e à versão do Android. Sensores de proximidade e temperatura não têm uma permissão Android dedicada: o aplicativo deve verificar se cada sensor existe no aparelho antes de usá-lo. Declarar permissões não implementa, por si só, captura, gravação, leitura de contatos, varredura de redes ou leitura de sensores.
 
 ### Windows (.exe)
 O pacote atual é um aplicativo Win32/.NET para Windows, distribuído como executável desktop não empacotado. Nesse modelo, não existe uma lista equivalente de permissões Android que possa ser ativada no executável. Câmera, microfone e localização dependem das APIs usadas pelo aplicativo e dos controles de privacidade do Windows (Configurações > Privacidade e segurança). Bluetooth depende das APIs Bluetooth do Windows e, para dispositivos protegidos, do pareamento/consentimento do usuário. Wi-Fi usa as APIs de rede do Windows; leitura de contatos e sensores depende de integração explícita com as APIs apropriadas e das restrições do sistema. Proximidade e temperatura exigem sensores compatíveis e suporte de driver. Para declarar capacidades de dispositivo em um pacote MSIX, será necessário criar/configurar o empacotamento MSIX; o projeto atual gera executável self-contained e ainda não tem pacote MSIX. Nenhum desses recursos é considerado implementado apenas por esta documentação.
@@ -50,7 +50,7 @@ Create/extract TAR, TAR.GZ, TGZ, GZ, ZIP, 7Z, RAR, and XZ where the backend supp
 .github/workflows/build.yml
 core-engine/                 # C17 + C++23 native engine
 android-app/                 # Kotlin + Java Android application
-desktop-app/                 # C# Windows application
+desktop-app/Multrix.Desktop/  # C# Windows application
 tools/python/                # Python developer automation
 tools/javascript/             # JavaScript developer tooling
 native/                       # generated native outputs (not source-controlled)
@@ -124,4 +124,4 @@ Treat imported media and archives as untrusted. Bound file size, duration, pixel
 
 ## Current milestone
 
-This commit establishes the initial folder structure, public C header, linkable native stub, Android/Windows app shells, and CI scaffold. All actual media/image/archive processing remains future implementation work.
+Release 1.2.1 aligns the public Multrix identity across Android, Windows, CMake, and native source paths; adds a native ABI smoke test to Windows CI; and removes the Android all-files-storage permission flow. The application remains an early scaffold: actual media/image/archive processing is not yet implemented. All actual media/image/archive processing remains future implementation work.
