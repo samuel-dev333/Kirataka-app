@@ -1,0 +1,95 @@
+name: Kirataka CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kirataka-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Android APK (4 ABIs)
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Install Android packages
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.31.6"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Verify toolchain
+        run: |
+          java --version
+          gradle --version
+          cmake --version
+
+      - name: Build APK
+        working-directory: android-app
+        run: |
+          gradle --no-daemon --stacktrace assembleRelease
+          mkdir -p ../artifacts/android
+          find app/build/outputs/apk -name '*.apk' -exec cp {} ../artifacts/android/Kirataka.apk \;
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Kirataka-Android
+          path: artifacts/android/Kirataka.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  build-windows:
+    name: Windows DLL and desktop app
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up .NET 10 LTS
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Configure native core
+        run: cmake -S . -B build -A x64 -DKIRATAKA_BUILD_SHARED=ON -DKIRATAKA_ENABLE_FFMPEG=OFF -DKIRATAKA_ENABLE_ARCHIVE=OFF
+
+      - name: Build native DLL
+        run: cmake --build build --config Release --parallel
+
+      - name: Publish self-contained desktop app
+        run: dotnet publish desktop-app/Kirataka.Desktop/Kirataka.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/windows
+
+      - name: Copy native DLL beside executable
+        shell: pwsh
+        run: |
+          $native = Get-ChildItem -Path build -Filter kirataka.dll -Recurse | Select-Object -First 1
+          if (-not $native) { throw "kirataka.dll was not produced" }
+          Copy-Item $native.FullName artifacts/windows/kirataka.dll -Force
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Kirataka-Windows-x64
+          path: artifacts/windows/
+          if-no-files-found: error
+          retention-days: 14
