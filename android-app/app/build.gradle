@@ -16,7 +16,7 @@ android {
     externalNativeBuild {
       cmake {
         cppFlags '-std=c++23'
-        arguments '-DKIRATAKA_BUILD_SHARED=ON', '-DKIRATAKA_ENABLE_FFMPEG=OFF', '-DKIRATAKA_ENABLE_ARCHIVE=OFF'
+        arguments '-DMULTRIX_BUILD_SHARED=ON', '-DMULTRIX_ENABLE_FFMPEG=OFF', '-DMULTRIX_ENABLE_ARCHIVE=OFF'
       }
     }
   }
