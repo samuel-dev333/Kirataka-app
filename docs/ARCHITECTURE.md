@@ -37,3 +37,8 @@ Python and JavaScript are not embedded in the native engine and are not required
 - C and C++ are compiled to native machine code. C# is the Windows application layer and calls the native DLL through P/Invoke; it does not become an Android .so merely by being included in the project.
 - CPU optimizations (NEON, SSE, AVX2) must be selected only after runtime capability checks. GPU work must use documented driver APIs and capability detection; never assume every device supports the same Vulkan, OpenGL ES, or Direct3D feature level.
 - CPU fallback remains available whenever a GPU backend or feature is unavailable.
+
+
+## Hardware Abstraction Layer
+
+The HAL contract and API inventory are documented in [HARDWARE_ABSTRACTION.md](HARDWARE_ABSTRACTION.md). Native CPU feature detection is exposed through `kirataka_hardware_query` in `kirataka_hardware.h`. The query distinguishes usable CPU instruction features from optional libraries linked at build time; it does not claim GPU driver/device support. GPU, media, AI, thermal and vendor telemetry integrations remain staged optional backends until implemented and tested.
