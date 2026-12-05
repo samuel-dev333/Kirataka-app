@@ -20,7 +20,7 @@
   <uses-feature android:name="android.hardware.wifi" android:required="false" />
   <application android:allowBackup="false" android:label="Multrix" android:requestLegacyExternalStorage="true"
       android:supportsRtl="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
-    <activity android:name="com.samuelDev.Kirataka.MainActivity" android:exported="true">
+    <activity android:name="com.samuelDev.Multrix.MainActivity" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
