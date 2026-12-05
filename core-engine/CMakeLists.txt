@@ -1,4 +1,7 @@
-set(KIRATAKA_SOURCES src/kirataka_api.cpp)
+set(KIRATAKA_SOURCES
+  src/kirataka_api.cpp
+  src/kirataka_hardware.cpp
+)
 if(KIRATAKA_BUILD_SHARED)
   add_library(kirataka SHARED ${KIRATAKA_SOURCES})
 else()
@@ -26,6 +29,7 @@ if(ANDROID)
   target_link_libraries(kirataka PRIVATE ${ANDROID_LOG_LIB} ${ANDROID_LIB})
   if(GLESV3_LIB)
     target_link_libraries(kirataka PRIVATE ${GLESV3_LIB})
+    target_compile_definitions(kirataka PRIVATE KIRATAKA_HAS_OPENGLES=1)
   endif()
 elseif(WIN32)
   target_compile_definitions(kirataka PRIVATE KIRATAKA_PLATFORM_WINDOWS=1)
