@@ -1,4 +1,4 @@
-package com.samuelDev.Kirataka;
+package com.samuelDev.Multrix;
 
 import android.os.Build;
 
