@@ -1,4 +1,4 @@
-# Android Hardware API Catalog — Kirataka
+# Android Hardware API Catalog — Multrix
 
 This document extends the project HAL with Android-specific native and framework APIs. It is a broad engineering inventory, not a claim that every listed API is implemented or available on every phone. The Android framework, NDK level, device hardware, vendor driver, runtime permissions and user consent determine actual availability.
 
@@ -13,7 +13,7 @@ This document extends the project HAL with Android-specific native and framework
 
 | API | Headers / runtime | Purpose | Status / constraints |
 |---|---|---|---|
-| ARM NEON | `<arm_neon.h>` | 128-bit Advanced SIMD instructions | CPU feature detection is implemented; optimized Kirataka kernels are planned. AArch64 includes Advanced SIMD; 32-bit ARM must be checked. |
+| ARM NEON | `<arm_neon.h>` | 128-bit Advanced SIMD instructions | CPU feature detection is implemented; optimized Multrix kernels are planned. AArch64 includes Advanced SIMD; 32-bit ARM must be checked. |
 | ARM SVE / SVE2 | Compiler/toolchain SVE intrinsics, where supported | Scalable vector processing | Optional architecture extension, not synonymous with NEON and not guaranteed on Android phones. Build a separate feature-gated path only after toolchain and runtime detection. |
 | .NET ARM intrinsics | `System.Runtime.Intrinsics.Arm`: `AdvSimd`, `ArmBase`, `Aes`, `Crc32` | Managed SIMD | Planned only if a .NET Android client is introduced; guard every code path with the relevant `IsSupported`. |
 | Thread affinity | `<sched.h>`, `sched_setaffinity`, `CPU_SET` | Request CPU affinity for a process/thread | Planned. Android cpusets, scheduler policy and system thermal/power management can constrain or override practical placement. Do not assume an app can control big.LITTLE clusters freely. |
@@ -165,14 +165,14 @@ Status: Planned. Scoped storage applies. Never turn a `content://` URI into a gu
 - StrongBox Keymaster/KeyMint where available, queried through supported Keystore characteristics.
 - Play Integrity or platform attestation only when a concrete integrity requirement exists.
 
-Status: Optional framework integration. Kirataka should not collect or store biometric templates, bypass authentication, or assume every device has StrongBox or hardware-backed keys.
+Status: Optional framework integration. Multrix should not collect or store biometric templates, bypass authentication, or assume every device has StrongBox or hardware-backed keys.
 
 ## 13. JNI and language interoperability
 
 - JNI: `<jni.h>` for C/C++ ↔ Java/Kotlin calls.
 - Kotlin/Java owns Android lifecycle, permission prompts, activity results, service bindings and framework callbacks.
 - C/C++ owns portable processing and stable C ABI; keep Java objects and JNI references out of long-lived engine interfaces.
-- C# (if a .NET Android client is added) uses Android bindings and/or a thin JNI/native interop layer; the current Kirataka Android application is Kotlin-based.
+- C# (if a .NET Android client is added) uses Android bindings and/or a thin JNI/native interop layer; the current Multrix Android application is Kotlin-based.
 - Python and JavaScript remain optional tooling unless a separate runtime requirement is explicitly approved.
 
 Status: JNI library loading exists in the Android scaffold; the complete hardware bridge and permission/lifecycle adapters are planned.
