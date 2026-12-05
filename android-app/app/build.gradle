@@ -7,7 +7,7 @@ android {
   namespace 'com.samuelDev.Kirataka'
   compileSdk 35
   defaultConfig {
-    applicationId 'com.samuelDev.Kirataka'
+    applicationId 'com.samuelDev.Multrix'
     minSdk 24
     targetSdk 35
     versionCode 1
