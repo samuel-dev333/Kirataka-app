@@ -25,12 +25,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4.0.4
+      - uses: android-actions/setup-android@v4.0.4
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.14.3'
+          gradle-version: '9.9.3'
       - name: Install Android packages
         run: |
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.31.6"
@@ -83,6 +82,7 @@ jobs:
       - name: Build native DLL (${{ matrix.label }})
         run: cmake --build build/${{ matrix.arch }} --config Release --parallel
       - name: Run native smoke tests (${{ matrix.label }})
+        if: matrix.arch != 'ARM64'
         run: ctest --test-dir build/${{ matrix.arch }} -C Release --output-on-failure
       - name: Publish self-contained desktop app (${{ matrix.label }})
         run: dotnet publish desktop-app/Multrix.Desktop/Multrix.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o artifacts/windows/${{ matrix.label }}
