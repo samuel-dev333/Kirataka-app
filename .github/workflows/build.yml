@@ -60,8 +60,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: x64
-            arch: x64
+          - label: x86_64
+            arch: x86_64
             cmake_arch: x64
             rid: win-x64
           - label: x86
