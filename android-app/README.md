@@ -15,16 +15,16 @@ O aplicativo Android está em fase de scaffold. A estrutura de interface, integr
 
 ## Armazenamento
 
-O aplicativo prevê armazenamento interno e seleção de uma pasta no cartão SD por meio do Storage Access Framework (SAF). O acesso concedido pelo usuário é persistido pelo Android. A criação das pastas de mídia não significa que todos os fluxos de importação/exportação já estejam conectados a esses destinos.
+O aplicativo usa o armazenamento privado do próprio app para as pastas internas, sem pedir acesso amplo a todos os arquivos. Para uma pasta compartilhada ou no cartão SD, o usuário escolhe explicitamente o destino pelo Storage Access Framework (SAF). O acesso concedido pelo usuário é persistido pelo Android. A criação das pastas de mídia não significa que todos os fluxos de importação/exportação já estejam conectados a esses destinos.
 
 ## Permissões e privacidade
 
-O manifesto declara permissões relacionadas a armazenamento legado, câmera, microfone, localização, contatos, Wi-Fi e Bluetooth. As permissões sensíveis são solicitadas durante a execução por uma ação explícita na interface. O usuário pode negar ou revogar essas permissões nas configurações do Android.
+O manifesto declara permissões opcionais para câmera, microfone, localização, contatos, Wi-Fi e Bluetooth. Não solicita MANAGE_EXTERNAL_STORAGE nem permissões de armazenamento legado. As permissões sensíveis são solicitadas durante a execução por uma ação explícita na interface. O usuário pode negar ou revogar essas permissões nas configurações do Android.
 
 - Proximidade e temperatura não possuem uma permissão Android universal dedicada; o aplicativo precisa consultar a disponibilidade real dos sensores.
 - A presença de uma permissão no manifesto não significa que a funcionalidade correspondente esteja implementada.
 - O aplicativo deve solicitar apenas permissões necessárias ao recurso que o usuário escolher e explicar sua finalidade.
-- O acesso a arquivos deve priorizar SAF e permissões específicas, evitando acesso amplo ao armazenamento quando não for necessário.
+- O armazenamento privado do app não exige permissão de armazenamento; pastas externas são acessadas por SAF com consentimento do usuário.
 
 ## Integração nativa
 
